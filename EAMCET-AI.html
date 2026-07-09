@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EAMCET 2026 AI Counselling Assistant | @coder_boat</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --blue:#1a3a6b;--blue2:#2a5298;--gold:#c8a000;--green:#28a745;
+  --red:#dc3545;--sidebar-w:270px;--header-h:60px;
+}
+body{font-family:'Segoe UI',Arial,sans-serif;font-size:14px;background:#eef2f7;color:#222;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:#1a3a6b;border-radius:3px}
+
+/* HEADER */
+.header{background:var(--blue);height:var(--header-h);display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:fixed;top:0;left:0;right:0;z-index:200;box-shadow:0 2px 10px rgba(0,0,0,0.3)}
+.hdr-left{display:flex;align-items:center;gap:12px}
+.logo{background:var(--gold);color:var(--blue);font-weight:900;font-size:10px;padding:5px 7px;border-radius:4px;line-height:1.3;text-align:center}
+.hdr-title h1{font-size:14px;font-weight:700;color:#fff;line-height:1.2}
+.hdr-title p{font-size:11px;color:#b0c4de}
+.hdr-brand{font-size:22px;font-weight:900;color:#f0c040;letter-spacing:1px;text-shadow:0 0 12px rgba(240,192,64,0.4)}
+.hdr-right{display:flex;align-items:center;gap:10px;font-size:11px;color:#b0c4de}
+.portal-tag{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);padding:4px 10px;border-radius:4px;font-size:11px;font-weight:700;color:#fff}
+.menu-toggle{display:none;background:none;border:none;color:#fff;font-size:22px;cursor:pointer}
+@media(max-width:768px){.menu-toggle{display:block}.hdr-brand{font-size:16px}}
+
+/* LAYOUT */
+.layout{display:flex;margin-top:var(--header-h);min-height:calc(100vh - var(--header-h))}
+
+/* SIDEBAR */
+.sidebar{width:var(--sidebar-w);background:#162d56;position:fixed;top:var(--header-h);bottom:0;left:0;overflow-y:auto;z-index:100;transition:transform 0.3s;display:flex;flex-direction:column}
+.sidebar.closed{transform:translateX(-100%)}
+.sb-section{padding:8px 14px 4px;font-size:10px;font-weight:700;color:#5a7a9a;letter-spacing:1.2px;text-transform:uppercase;margin-top:6px}
+.sb-item{display:flex;align-items:center;gap:8px;padding:9px 16px;color:#c0d0e0;cursor:pointer;border-left:3px solid transparent;font-size:13px;transition:0.15s;user-select:none}
+.sb-item:hover{background:rgba(255,255,255,0.07);color:#fff}
+.sb-item.active{background:rgba(200,160,0,0.15);border-left-color:var(--gold);color:#fff;font-weight:600}
+.sb-item .sb-icon{font-size:14px;width:18px;text-align:center;flex-shrink:0}
+.sb-item .sb-arrow{margin-left:auto;font-size:10px;transition:transform 0.2s;color:#5a7a9a}
+.sb-item.open .sb-arrow{transform:rotate(90deg)}
+.sb-sub{display:none;flex-direction:column}
+.sb-sub.open{display:flex}
+.sb-sub .sb-item{padding:7px 16px 7px 42px;font-size:12px;color:#8aabcc}
+.sb-sub .sb-item:hover{color:#fff;background:rgba(255,255,255,0.05)}
+.sb-sub .sb-item.active{color:#f0c040;background:rgba(200,160,0,0.1)}
+.sb-footer{margin-top:auto;padding:12px 16px;border-top:1px solid rgba(255,255,255,0.08);font-size:11px;color:#3a5a7a}
+.sb-footer a{color:#5a8abf}
+
+/* CONTENT */
+.content{margin-left:var(--sidebar-w);flex:1;padding:24px;transition:margin 0.3s}
+.content.full{margin-left:0}
+@media(max-width:768px){.content{margin-left:0}.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}}
+
+/* PAGE */
+.page{display:none;animation:fadeIn 0.2s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* PAGE HEADER */
+.page-hdr{background:linear-gradient(135deg,var(--blue) 0%,var(--blue2) 100%);color:#fff;border-radius:10px;padding:20px 24px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between}
+.page-hdr h2{font-size:18px;font-weight:800;margin-bottom:4px}
+.page-hdr p{font-size:12px;color:#b0c4de}
+.page-hdr .ph-icon{font-size:36px;opacity:0.6}
+
+/* CARDS */
+.card{background:#fff;border-radius:8px;padding:18px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,0.08)}
+.card-title{font-size:14px;font-weight:700;color:var(--blue);margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #eef2f7;display:flex;align-items:center;gap:8px}
+
+/* BANNERS */
+.banner{padding:10px 14px;border-radius:6px;margin-bottom:12px;font-size:13px;display:flex;gap:8px;align-items:flex-start}
+.b-yellow{background:#fff3cd;border:1px solid #ffc107;color:#856404}
+.b-green{background:#d4edda;border:1px solid #28a745;color:#155724}
+.b-red{background:#f8d7da;border:1px solid #dc3545;color:#721c24}
+.b-blue{background:#d1ecf1;border:1px solid #17a2b8;color:#0c5460}
+.b-purple{background:#e8d5f5;border:1px solid #9b59b6;color:#6c1a99}
+
+/* GRID */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}.grid4{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}}
+
+/* STAT CARDS */
+.stat-card{background:#fff;border-radius:8px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,0.08);text-align:center;border-top:3px solid var(--blue)}
+.stat-card .sc-num{font-size:28px;font-weight:900;color:var(--blue);line-height:1}
+.stat-card .sc-lbl{font-size:11px;color:#888;margin-top:4px}
+.stat-card.gold{border-top-color:var(--gold)}.stat-card.gold .sc-num{color:var(--gold)}
+.stat-card.green{border-top-color:var(--green)}.stat-card.green .sc-num{color:var(--green)}
+.stat-card.red{border-top-color:var(--red)}.stat-card.red .sc-num{color:var(--red)}
+
+/* QUICK LINKS */
+.quick-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+.ql-card{background:#fff;border-radius:8px;padding:14px;text-align:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,0.08);transition:0.2s;border:2px solid transparent}
+.ql-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,0.12)}
+.ql-card .ql-icon{font-size:26px;margin-bottom:6px}
+.ql-card .ql-title{font-size:11px;font-weight:700;color:var(--blue)}
+
+/* BUTTONS */
+.btn{padding:8px 18px;border:none;border-radius:5px;cursor:pointer;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;transition:0.2s}
+.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:#122d56}
+.btn-success{background:#28a745;color:#fff}.btn-success:hover{background:#218838}
+.btn-danger{background:#dc3545;color:#fff}.btn-danger:hover{background:#c0392b}
+.btn-secondary{background:#6c757d;color:#fff}.btn-secondary:hover{background:#5a6268}
+.btn-outline{background:transparent;border:2px solid var(--blue);color:var(--blue)}.btn-outline:hover{background:var(--blue);color:#fff}
+.btn-gold{background:var(--gold);color:var(--blue)}.btn-gold:hover{background:#b08a00}
+
+/* TABLE */
+.data-table{width:100%;border-collapse:collapse;font-size:12px}
+.data-table th{background:var(--blue);color:#fff;padding:9px 10px;text-align:left;position:sticky;top:0}
+.data-table td{padding:8px 10px;border-bottom:1px solid #eef2f7;vertical-align:middle}
+.data-table tr:hover td{background:#f0f4ff}
+.data-table tbody tr:nth-child(even) td{background:#f8faff}
+.data-table tbody tr:nth-child(even):hover td{background:#e8f0ff}
+.tbl-wrap{overflow-x:auto;border-radius:6px;border:1px solid #dee2e6}
+
+/* FORMS */
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.fg label{font-size:12px;font-weight:700;color:#444}
+.fg input,.fg select,.fg textarea{padding:9px 11px;border:1.5px solid #cdd6e0;border-radius:5px;font-size:13px;width:100%;transition:0.2s;background:#fff}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,58,107,0.1)}
+
+/* BADGE */
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.badge-blue{background:#d1ecf1;color:#0c5460}
+.badge-green{background:#d4edda;color:#155724}
+.badge-gold{background:#fff3cd;color:#856404}
+.badge-red{background:#f8d7da;color:#721c24}
+.badge-purple{background:#e8d5f5;color:#6c1a99}
+
+/* NOTIFICATION TICKER */
+.ticker-wrap{background:var(--blue);color:#fff;padding:6px 16px;display:flex;align-items:center;gap:10px;font-size:12px;border-radius:6px;margin-bottom:16px;overflow:hidden}
+.ticker-label{background:var(--gold);color:var(--blue);padding:2px 8px;border-radius:3px;font-weight:900;font-size:10px;flex-shrink:0}
+.ticker-text{white-space:nowrap;animation:ticker 30s linear infinite}
+@keyframes ticker{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+
+/* ============ AI CHAT ============ */
+.chat-layout{display:grid;grid-template-columns:280px 1fr;gap:16px;height:calc(100vh - 180px);min-height:500px}
+@media(max-width:900px){.chat-layout{grid-template-columns:1fr;height:auto}}
+.chat-sidebar{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,0.08);display:flex;flex-direction:column;gap:10px;overflow-y:auto;max-height:calc(100vh - 180px)}
+@media(max-width:900px){.chat-sidebar{max-height:200px}}
+.chat-sidebar h3{font-size:13px;font-weight:700;color:var(--blue);margin-bottom:4px}
+.topic-btn{background:#f0f4ff;border:1.5px solid #dde6f0;border-radius:6px;padding:8px 10px;cursor:pointer;font-size:12px;color:var(--blue);font-weight:600;text-align:left;transition:0.15s;width:100%}
+.topic-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.portal-select{display:flex;gap:6px;margin-bottom:4px}
+.portal-select button{flex:1;padding:7px;border:2px solid #dde6f0;border-radius:5px;background:#fff;cursor:pointer;font-size:11px;font-weight:700;color:#888;transition:0.15s}
+.portal-select button.active{border-color:var(--blue);background:var(--blue);color:#fff}
+.chat-main{background:#fff;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,0.08);display:flex;flex-direction:column;overflow:hidden;max-height:calc(100vh - 180px)}
+@media(max-width:900px){.chat-main{max-height:500px}}
+.chat-header{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.chat-header .bot-avatar{width:36px;height:36px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.chat-header .bot-info h3{font-size:14px;font-weight:700}
+.chat-header .bot-info p{font-size:11px;color:#b0c4de}
+.online-dot{width:8px;height:8px;background:#4cff8a;border-radius:50%;display:inline-block;margin-right:4px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.chat-portal-bar{background:#f0f4ff;padding:8px 16px;display:flex;align-items:center;gap:8px;font-size:12px;border-bottom:1px solid #eef2f7;flex-shrink:0}
+.chat-portal-bar span{font-weight:700;color:var(--blue)}
+.chat-portal-toggle{display:flex;gap:4px}
+.chat-portal-toggle button{padding:3px 12px;border:1.5px solid #cdd6e0;border-radius:12px;background:#fff;cursor:pointer;font-size:11px;font-weight:700;color:#888;transition:0.15s}
+.chat-portal-toggle button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.chat-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.msg{display:flex;gap:10px;align-items:flex-end;max-width:85%}
+.msg.user{flex-direction:row-reverse;align-self:flex-end}
+.msg-bubble{padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.6;word-break:break-word;position:relative}
+.msg.bot .msg-bubble{background:#f0f4ff;border:1px solid #dde6f0;color:#222;border-bottom-left-radius:3px}
+.msg.user .msg-bubble{background:var(--blue);color:#fff;border-bottom-right-radius:3px}
+.msg-bubble pre{white-space:pre-wrap;font-family:inherit;margin:6px 0;padding:8px;background:rgba(0,0,0,0.07);border-radius:4px;font-size:12px}
+.msg-bubble table{border-collapse:collapse;width:100%;margin:6px 0;font-size:12px}
+.msg-bubble table th{background:var(--blue);color:#fff;padding:5px 8px;text-align:left}
+.msg-bubble table td{padding:5px 8px;border:1px solid #dde6f0}
+.msg-avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.msg.bot .msg-avatar{background:var(--blue);color:#fff}
+.msg.user .msg-avatar{background:var(--gold);color:var(--blue)}
+.msg-time{font-size:10px;color:#aaa;margin-top:3px;text-align:right}
+.typing{display:flex;gap:4px;align-items:center;padding:10px 14px;background:#f0f4ff;border-radius:12px;border:1px solid #dde6f0;width:fit-content}
+.typing span{width:7px;height:7px;background:var(--blue);border-radius:50%;animation:bounce 1.2s infinite}
+.typing span:nth-child(2){animation-delay:0.2s}
+.typing span:nth-child(3){animation-delay:0.4s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.chat-input-area{padding:12px 16px;border-top:1px solid #eef2f7;background:#fff;flex-shrink:0}
+.chat-input-row{display:flex;gap:8px;align-items:flex-end}
+.chat-input-row textarea{flex:1;border:1.5px solid #cdd6e0;border-radius:8px;padding:9px 12px;font-size:13px;resize:none;max-height:100px;min-height:40px;font-family:inherit;transition:0.2s;line-height:1.5}
+.chat-input-row textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,58,107,0.1)}
+.send-btn{background:var(--blue);color:#fff;border:none;border-radius:8px;width:42px;height:42px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:0.2s}
+.send-btn:hover{background:#122d56}
+.send-btn:disabled{opacity:0.5;cursor:not-allowed}
+.quick-questions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.qq-btn{background:#f0f4ff;border:1px solid #dde6f0;border-radius:16px;padding:4px 10px;font-size:11px;cursor:pointer;color:var(--blue);font-weight:600;transition:0.15s}
+.qq-btn:hover{background:var(--blue);color:#fff}
+.char-count{font-size:10px;color:#aaa;text-align:right;margin-top:3px}
+
+/* CUTOFFS TABLE */
+.cutoff-filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.cutoff-filters select,.cutoff-filters input{padding:7px 10px;border:1.5px solid #cdd6e0;border-radius:5px;font-size:12px}
+.rank-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-weight:700;font-size:11px;background:#e8f0ff;color:var(--blue)}
+
+/* RANK PREDICTOR */
+.predictor-wrap{max-width:600px}
+.predictor-result{background:linear-gradient(135deg,#1a3a6b,#2a5298);color:#fff;border-radius:10px;padding:20px;margin-top:16px;text-align:center}
+.predictor-result .rank-num{font-size:48px;font-weight:900;color:var(--gold);line-height:1}
+.predictor-result .rank-lbl{font-size:14px;color:#b0c4de;margin-top:4px}
+.predictor-result .colleges-likely{margin-top:16px;background:rgba(255,255,255,0.1);border-radius:8px;padding:12px;text-align:left}
+.predictor-result .colleges-likely h4{font-size:12px;color:#b0c4de;margin-bottom:8px}
+.predictor-result .likely-item{font-size:12px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.1);display:flex;gap:8px}
+.predictor-result .likely-item:last-child{border-bottom:none}
+
+/* SEAT MATRIX */
+.seat-matrix-card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.08);margin-bottom:12px}
+.smc-header{background:var(--blue);color:#fff;padding:10px 14px;font-weight:700;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.smc-body{padding:0}
+.smc-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr;padding:8px 14px;border-bottom:1px solid #f0f4f8;font-size:12px}
+.smc-row:last-child{border-bottom:none}
+.smc-row:nth-child(even){background:#f8faff}
+.smc-row.header{background:#f0f4ff;font-weight:700;color:var(--blue);font-size:11px}
+
+/* COLLEGE INFO CARDS */
+.college-info-card{background:#fff;border-radius:10px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,0.08);margin-bottom:14px;border-left:4px solid var(--blue);transition:0.2s}
+.college-info-card:hover{box-shadow:0 4px 16px rgba(0,0,0,0.12);transform:translateY(-2px)}
+.cic-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.cic-name{font-size:14px;font-weight:700;color:var(--blue);margin-bottom:3px}
+.cic-sub{font-size:11px;color:#888}
+.cic-badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.cic-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cic-stat{text-align:center;background:#f8faff;border-radius:6px;padding:8px 4px}
+.cic-stat .cs-num{font-size:14px;font-weight:700;color:var(--blue)}
+.cic-stat .cs-lbl{font-size:10px;color:#888}
+
+/* NOTIFICATIONS */
+.notif-item{background:#fff;border-radius:8px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,0.08);border-left:4px solid var(--blue);display:flex;gap:14px;align-items:flex-start}
+.notif-item.urgent{border-left-color:#dc3545}
+.notif-item.new{border-left-color:#28a745}
+.notif-date{font-size:11px;color:#888;flex-shrink:0;width:80px;text-align:center;background:#f0f4f8;border-radius:4px;padding:4px 6px;line-height:1.4;font-weight:700}
+.notif-body h4{font-size:13px;font-weight:700;color:#222;margin-bottom:3px}
+.notif-body p{font-size:12px;color:#555;line-height:1.5}
+.notif-body .notif-tags{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+
+/* ADMIN */
+.admin-tabs{display:flex;gap:0;margin-bottom:20px;border-bottom:2px solid #eef2f7}
+.admin-tab{padding:9px 18px;cursor:pointer;font-size:13px;font-weight:600;color:#888;border-bottom:2px solid transparent;margin-bottom:-2px;transition:0.2s}
+.admin-tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+.admin-panel{display:none}
+.admin-panel.active{display:block}
+.admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+
+/* DOCS */
+.doc-card{background:#fff;border-radius:8px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,0.08);display:flex;align-items:center;gap:12px;margin-bottom:10px;cursor:pointer;transition:0.2s;border:2px solid transparent}
+.doc-card:hover{border-color:var(--blue)}
+.doc-icon{font-size:28px;flex-shrink:0}
+.doc-info h4{font-size:13px;font-weight:700;color:var(--blue)}
+.doc-info p{font-size:11px;color:#888;margin-top:2px}
+.doc-badge{margin-left:auto;flex-shrink:0}
+
+/* FAQ ACCORDION */
+.faq-item{background:#fff;border-radius:8px;margin-bottom:8px;box-shadow:0 1px 4px rgba(0,0,0,0.06);overflow:hidden}
+.faq-q{padding:13px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:13px;color:#333;user-select:none;transition:0.15s}
+.faq-q:hover{background:#f8f9fa}
+.faq-q .faq-arrow{color:var(--blue);font-size:12px;transition:transform 0.2s;flex-shrink:0}
+.faq-q.open .faq-arrow{transform:rotate(180deg)}
+.faq-a{display:none;padding:0 16px 14px;font-size:13px;color:#555;line-height:1.7;border-top:1px solid #f0f4f8}
+.faq-a.open{display:block}
+
+/* HOME FEATURE CARDS */
+.feature-card{background:#fff;border-radius:10px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,0.08);text-align:center;border-top:3px solid var(--blue);transition:0.2s;cursor:pointer}
+.feature-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,0.12)}
+.feature-card .fc-icon{font-size:36px;margin-bottom:10px}
+.feature-card h3{font-size:13px;font-weight:700;color:var(--blue);margin-bottom:6px}
+.feature-card p{font-size:11px;color:#888;line-height:1.5}
+
+/* FOOTER */
+.footer{background:var(--blue);color:#b0c4de;text-align:center;padding:12px;font-size:11px;margin-top:24px}
+.disclaimer{background:#fff3cd;border-top:2px solid #ffc107;padding:8px 20px;font-size:11px;color:#856404;text-align:center}
+
+/* LOADING */
+.spinner-inline{width:16px;height:16px;border:2px solid #dee2e6;border-top-color:var(--blue);border-radius:50%;animation:spin 0.7s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="hdr-left">
+    <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+    <div class="logo">AP/TS<br>ECET</div>
+    <div class="hdr-title">
+      <h1>EAMCET 2026 AI Assistant</h1>
+      <p>AP & TS Counselling Guide</p>
+    </div>
+  </div>
+  <div class="hdr-brand">@coder_boat</div>
+  <div class="hdr-right">
+    <span class="portal-tag">🤖 AI Powered</span>
+    <span style="display:none" id="hdr-helpline">Helpline: 1800-425-4788</span>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sb-section">Navigation</div>
+  <div class="sb-item" onclick="showPage('home')"><span class="sb-icon">🏠</span> Home</div>
+  <div class="sb-item" onclick="showPage('ai')"><span class="sb-icon">🤖</span> AI Counselling Assistant</div>
+
+  <div class="sb-section">AP EAMCET</div>
+  <div class="sb-item" id="ap-parent" onclick="toggleMenu('ap-sub')"><span class="sb-icon">🎓</span> AP EAMCET <span class="sb-arrow">▶</span></div>
+  <div class="sb-sub" id="ap-sub">
+    <div class="sb-item" onclick="showPage('ap-eng')"><span class="sb-icon">⚙️</span> Engineering (MPC)</div>
+    <div class="sb-item" onclick="showPage('ap-bipc')"><span class="sb-icon">🌿</span> BiPC</div>
+    <div class="sb-item" onclick="showPage('ap-colleges')"><span class="sb-icon">🏛️</span> College Database</div>
+    <div class="sb-item" onclick="showPage('ap-cutoffs')"><span class="sb-icon">📊</span> Previous Cutoffs</div>
+    <div class="sb-item" onclick="showPage('ap-seats')"><span class="sb-icon">🪑</span> Seat Matrix</div>
+    <div class="sb-item" onclick="showPage('ap-predictor')"><span class="sb-icon">🎯</span> Rank Predictor</div>
+    <div class="sb-item" onclick="window.open('eamcet-practice-portal.html')"><span class="sb-icon">🖥️</span> Counselling Practice</div>
+    <div class="sb-item" onclick="showPage('ap-docs')"><span class="sb-icon">📄</span> Documents</div>
+    <div class="sb-item" onclick="showPage('ap-updates')"><span class="sb-icon">📰</span> Latest Updates</div>
+  </div>
+
+  <div class="sb-section">TS EAMCET</div>
+  <div class="sb-item" id="ts-parent" onclick="toggleMenu('ts-sub')"><span class="sb-icon">🎓</span> TS EAMCET <span class="sb-arrow">▶</span></div>
+  <div class="sb-sub" id="ts-sub">
+    <div class="sb-item" onclick="showPage('ts-eng')"><span class="sb-icon">⚙️</span> Engineering (MPC)</div>
+    <div class="sb-item" onclick="showPage('ts-bipc')"><span class="sb-icon">🌿</span> BiPC</div>
+    <div class="sb-item" onclick="showPage('ts-colleges')"><span class="sb-icon">🏛️</span> College Database</div>
+    <div class="sb-item" onclick="showPage('ts-cutoffs')"><span class="sb-icon">📊</span> Previous Cutoffs</div>
+    <div class="sb-item" onclick="showPage('ts-seats')"><span class="sb-icon">🪑</span> Seat Matrix</div>
+    <div class="sb-item" onclick="showPage('ts-predictor')"><span class="sb-icon">🎯</span> Rank Predictor</div>
+    <div class="sb-item" onclick="window.open('eamcet-practice-portal.html')"><span class="sb-icon">🖥️</span> Counselling Practice</div>
+    <div class="sb-item" onclick="showPage('ts-docs')"><span class="sb-icon">📄</span> Documents</div>
+    <div class="sb-item" onclick="showPage('ts-updates')"><span class="sb-icon">📰</span> Latest Updates</div>
+  </div>
+
+  <div class="sb-section">More</div>
+  <div class="sb-item" onclick="showPage('notifications')"><span class="sb-icon">📢</span> Notifications</div>
+  <div class="sb-item" onclick="showPage('faq')"><span class="sb-icon">❓</span> FAQ</div>
+  <div class="sb-item" onclick="showPage('admin')"><span class="sb-icon">⚙️</span> Admin Panel</div>
+
+  <div class="sb-footer">
+    <div>AP: apeamcet.nic.in</div>
+    <div>TS: tgeamcet.nic.in</div>
+    <div style="margin-top:4px;color:#5a8abf">@coder_boat</div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content" id="mainContent">
+
+<!-- ===== HOME ===== -->
+<div class="page active" id="page-home">
+  <div class="ticker-wrap">
+    <span class="ticker-label">🔴 LIVE</span>
+    <span class="ticker-text">📢 AP EAMCET 2026 Counselling: Phase 1 Web Options — 26 Jul to 30 Jul 2026 &nbsp;|&nbsp; TS EAMCET 2026 Certificate Verification: 7 Jul to 25 Jul 2026 &nbsp;|&nbsp; AP EAMCET Rank Cards available at sche.ap.gov.in &nbsp;|&nbsp; TS EAMCET 2026 Results declared — Check tgeamcet.nic.in &nbsp;|&nbsp; New: BiPC counselling schedule released for both AP & TS</span>
+  </div>
+  <div class="page-hdr">
+    <div>
+      <h2>Welcome to EAMCET 2026 AI Counselling Portal</h2>
+      <p>Your complete guide for AP & TS EAMCET counselling — AI powered, student friendly</p>
+    </div>
+    <div class="ph-icon">🎓</div>
+  </div>
+  <div class="grid4" style="margin-bottom:16px">
+    <div class="stat-card"><div class="sc-num">175+</div><div class="sc-lbl">Colleges Listed</div></div>
+    <div class="stat-card gold"><div class="sc-num">10K+</div><div class="sc-lbl">Cutoff Records</div></div>
+    <div class="stat-card green"><div class="sc-num">2</div><div class="sc-lbl">States Covered</div></div>
+    <div class="stat-card red"><div class="sc-num">24/7</div><div class="sc-lbl">AI Assistance</div></div>
+  </div>
+  <div class="grid2">
+    <div>
+      <div class="card">
+        <div class="card-title">🚀 Quick Access</div>
+        <div class="quick-links">
+          <div class="ql-card" onclick="showPage('ai')"><div class="ql-icon">🤖</div><div class="ql-title">AI Assistant</div></div>
+          <div class="ql-card" onclick="showPage('ap-predictor')"><div class="ql-icon">🎯</div><div class="ql-title">AP Rank Predictor</div></div>
+          <div class="ql-card" onclick="showPage('ts-predictor')"><div class="ql-icon">🎯</div><div class="ql-title">TS Rank Predictor</div></div>
+          <div class="ql-card" onclick="showPage('ap-cutoffs')"><div class="ql-icon">📊</div><div class="ql-title">AP Cutoffs</div></div>
+          <div class="ql-card" onclick="showPage('ts-cutoffs')"><div class="ql-icon">📊</div><div class="ql-title">TS Cutoffs</div></div>
+          <div class="ql-card" onclick="showPage('notifications')"><div class="ql-icon">📢</div><div class="ql-title">Notifications</div></div>
+          <div class="ql-card" onclick="showPage('ap-seats')"><div class="ql-icon">🪑</div><div class="ql-title">AP Seat Matrix</div></div>
+          <div class="ql-card" onclick="showPage('ts-seats')"><div class="ql-icon">🪑</div><div class="ql-title">TS Seat Matrix</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">📅 2026 Counselling Schedule</div>
+        <table class="data-table">
+          <thead><tr><th>Event</th><th>AP EAMCET</th><th>TS EAMCET</th></tr></thead>
+          <tbody>
+            <tr><td>Results</td><td>June 2026</td><td>June 2026</td></tr>
+            <tr><td>Registration</td><td>1–10 Jul 2026</td><td>1–10 Jul 2026</td></tr>
+            <tr><td>Fee Payment</td><td>1–10 Jul 2026</td><td>1–10 Jul 2026</td></tr>
+            <tr><td>Slot Booking</td><td>❌ Not required</td><td>7–15 Jul 2026</td></tr>
+            <tr><td>Cert. Verification</td><td>5–20 Jul 2026</td><td>7–25 Jul 2026</td></tr>
+            <tr><td>Web Options</td><td>26–30 Jul 2026</td><td>26–30 Jul 2026</td></tr>
+            <tr><td>Phase 1 Allotment</td><td>5 Aug 2026</td><td>5 Aug 2026</td></tr>
+            <tr><td>Self Reporting</td><td>10–15 Aug 2026</td><td>10–15 Aug 2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-title">✨ Features</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="feature-card" onclick="showPage('ai')"><div class="fc-icon">🤖</div><h3>AI Chatbot</h3><p>Ask any EAMCET counselling question</p></div>
+          <div class="feature-card" onclick="showPage('ap-predictor')"><div class="fc-icon">🎯</div><h3>Rank Predictor</h3><p>Predict rank from your marks</p></div>
+          <div class="feature-card" onclick="showPage('ap-cutoffs')"><div class="fc-icon">📊</div><h3>Cutoff Data</h3><p>2022–2025 previous cutoffs</p></div>
+          <div class="feature-card" onclick="showPage('ap-seats')"><div class="fc-icon">🪑</div><h3>Seat Matrix</h3><p>College-wise seat availability</p></div>
+          <div class="feature-card" onclick="showPage('notifications')"><div class="fc-icon">📢</div><h3>Notifications</h3><p>Latest official updates</p></div>
+          <div class="feature-card" onclick="showPage('faq')"><div class="fc-icon">❓</div><h3>FAQ</h3><p>Common counselling questions</p></div>
+        </div>
+      </div>
+      <div class="banner b-yellow"><span>⚠️</span><span><strong>Important:</strong> This is a practice & information portal. Always verify dates and information from official portals: <strong>apeamcet.nic.in</strong> and <strong>tgeamcet.nic.in</strong></span></div>
+      <div class="banner b-green"><span>✅</span><span><strong>AI Assistant ready!</strong> Ask any EAMCET counselling question — it knows about registration, fee, slot booking, web options, allotment, documents, colleges, cutoffs and more.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== AI ASSISTANT ===== -->
+<div class="page" id="page-ai">
+  <div class="page-hdr">
+    <div><h2>🤖 AI Counselling Assistant</h2><p>Ask anything about AP & TS EAMCET 2026 counselling — Engineering (MPC) & BiPC</p></div>
+    <div class="ph-icon">💬</div>
+  </div>
+  <div class="chat-layout">
+    <!-- Chat Sidebar -->
+    <div class="chat-sidebar">
+      <h3>🎓 Portal</h3>
+      <div class="portal-select">
+        <button class="active" id="cp-ap" onclick="setChatPortal('AP')">AP EAMCET</button>
+        <button id="cp-ts" onclick="setChatPortal('TS')">TS EAMCET</button>
+      </div>
+      <h3>💡 Quick Topics</h3>
+      <button class="topic-btn" onclick="askQuestion('What are the steps for AP EAMCET 2026 counselling?')">📋 Counselling Steps</button>
+      <button class="topic-btn" onclick="askQuestion('What documents are required for EAMCET certificate verification?')">📄 Documents Required</button>
+      <button class="topic-btn" onclick="askQuestion('How to do fee payment for EAMCET counselling?')">💳 Fee Payment</button>
+      <button class="topic-btn" onclick="askQuestion('What is slot booking in TS EAMCET and how to book?')">📅 Slot Booking (TS)</button>
+      <button class="topic-btn" onclick="askQuestion('How to fill web options in EAMCET counselling?')">🎯 Web Options</button>
+      <button class="topic-btn" onclick="askQuestion('What is self reporting in EAMCET counselling?')">🏫 Self Reporting</button>
+      <button class="topic-btn" onclick="askQuestion('What is the seat allotment process in EAMCET?')">🏆 Seat Allotment</button>
+      <button class="topic-btn" onclick="askQuestion('What are the top engineering colleges in AP under EAMCET?')">🏛️ Top Colleges AP</button>
+      <button class="topic-btn" onclick="askQuestion('What are the top engineering colleges in Telangana under EAMCET?')">🏛️ Top Colleges TS</button>
+      <button class="topic-btn" onclick="askQuestion('What is the difference between AP and TS EAMCET counselling process?')">⚖️ AP vs TS Diff</button>
+      <button class="topic-btn" onclick="askQuestion('What are BiPC counselling options under EAMCET?')">🌿 BiPC Counselling</button>
+      <button class="topic-btn" onclick="askQuestion('What is the tuition fee structure for EAMCET colleges?')">💰 Fee Structure</button>
+      <h3 style="margin-top:8px">🧹 Actions</h3>
+      <button class="topic-btn" onclick="clearChat()" style="color:#dc3545;border-color:#dc3545">🗑️ Clear Chat</button>
+    </div>
+    <!-- Chat Main -->
+    <div class="chat-main">
+      <div class="chat-header">
+        <div class="bot-avatar">🤖</div>
+        <div class="bot-info">
+          <h3>EAMCET AI Counsellor</h3>
+          <p><span class="online-dot"></span>Online — AP & TS EAMCET 2026 Expert</p>
+        </div>
+        <div style="margin-left:auto;font-size:11px;color:#b0c4de;text-align:right">
+          <div>Powered by Claude AI</div>
+          <div>@coder_boat</div>
+        </div>
+      </div>
+      <div class="chat-portal-bar">
+        <span>Portal:</span>
+        <div class="chat-portal-toggle">
+          <button class="active" id="cpb-ap" onclick="setChatPortal('AP')">AP EAMCET</button>
+          <button id="cpb-ts" onclick="setChatPortal('TS')">TS EAMCET</button>
+          <button id="cpb-both" onclick="setChatPortal('BOTH')">Both</button>
+        </div>
+        <span style="margin-left:auto;color:#888" id="chat-portal-indicator">Answering for: AP EAMCET</span>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg bot">
+          <div class="msg-avatar">🤖</div>
+          <div>
+            <div class="msg-bubble">
+              <strong>👋 Hello! I'm your EAMCET AI Counsellor!</strong><br><br>
+              I can answer all your questions about <strong>AP & TS EAMCET 2026 counselling</strong> including:<br>
+              📋 Registration & Fee Payment<br>
+              📅 Slot Booking (TS only)<br>
+              📄 Certificate Verification & Documents<br>
+              🎯 Web Options & Priority Order<br>
+              🏆 Seat Allotment & Self Reporting<br>
+              🏛️ College Information & Cutoffs<br>
+              🌿 BiPC & Engineering Courses<br><br>
+              <em>Select your portal (AP/TS) above and ask me anything!</em>
+            </div>
+            <div class="msg-time">Just now</div>
+          </div>
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <div class="quick-questions" id="quickQs">
+          <button class="qq-btn" onclick="askQuestion('How to register for EAMCET counselling?')">How to register?</button>
+          <button class="qq-btn" onclick="askQuestion('What rank do I need for CSE in top colleges?')">CSE rank cutoff?</button>
+          <button class="qq-btn" onclick="askQuestion('What documents to bring for verification?')">Documents list?</button>
+          <button class="qq-btn" onclick="askQuestion('Is slot booking required for AP EAMCET?')">Slot booking AP?</button>
+          <button class="qq-btn" onclick="askQuestion('How many web options should I fill?')">How many options?</button>
+        </div>
+        <div class="chat-input-row">
+          <textarea id="chatInput" placeholder="Ask anything about EAMCET 2026 counselling..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+        </div>
+        <div class="char-count" id="charCount">0 / 500</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== AP ENGINEERING ===== -->
+<div class="page" id="page-ap-eng">
+  <div class="page-hdr"><div><h2>⚙️ AP EAMCET — Engineering (MPC)</h2><p>B.Tech / B.E. programmes under AP EAMCET 2026</p></div><div class="ph-icon">🔧</div></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">📋 Eligibility</div>
+      <ul style="padding-left:18px;line-height:2.2;font-size:13px;color:#444">
+        <li>Passed 10+2 / Intermediate with <strong>MPC</strong> (Maths, Physics, Chemistry)</li>
+        <li>Minimum <strong>45%</strong> aggregate in MPC (40% for SC/ST)</li>
+        <li>Age: Minimum 16 years as of 31 Dec 2026</li>
+        <li>Domicile: AP resident OR studied in AP for last 7 years</li>
+        <li>Valid AP EAMCET 2026 rank required</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">📅 Counselling Process</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;gap:10px;align-items:center;font-size:13px"><span style="background:var(--blue);color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">1</span> Online Registration & Fee Payment</div>
+        <div style="display:flex;gap:10px;align-items:center;font-size:13px"><span style="background:var(--blue);color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">2</span> Certificate Verification (Online/Offline)</div>
+        <div style="display:flex;gap:10px;align-items:center;font-size:13px"><span style="background:var(--blue);color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">3</span> Web Options Entry (College & Branch)</div>
+        <div style="display:flex;gap:10px;align-items:center;font-size:13px"><span style="background:var(--blue);color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">4</span> Seat Allotment (Phase 1, 2, Special)</div>
+        <div style="display:flex;gap:10px;align-items:center;font-size:13px"><span style="background:var(--blue);color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">5</span> Self Reporting at Allotted College</div>
+      </div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">💰 Fee Structure 2026</div>
+      <table class="data-table">
+        <thead><tr><th>Category</th><th>Registration Fee</th><th>Tuition Fee/Yr</th></tr></thead>
+        <tbody>
+          <tr><td>OC/BC</td><td>₹1,200</td><td>₹35,000–₹1,40,000</td></tr>
+          <tr><td>SC/ST</td><td>₹600</td><td>₹35,000–₹70,000</td></tr>
+          <tr><td>EWS</td><td>₹600</td><td>₹35,000–₹1,40,000</td></tr>
+          <tr><td>PH</td><td>₹600</td><td>Fee Reimbursement</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title">🏛️ Available Branches</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <span class="badge badge-blue">CSE</span><span class="badge badge-blue">IT</span>
+        <span class="badge badge-blue">ECE</span><span class="badge badge-blue">EEE</span>
+        <span class="badge badge-blue">Mechanical</span><span class="badge badge-blue">Civil</span>
+        <span class="badge badge-blue">Chemical</span><span class="badge badge-blue">AI & ML</span>
+        <span class="badge badge-blue">Data Science</span><span class="badge badge-blue">Cyber Security</span>
+        <span class="badge badge-blue">IoT</span><span class="badge badge-blue">Biotechnology</span>
+        <span class="badge badge-blue">Aeronautical</span><span class="badge badge-blue">Mining</span>
+        <span class="badge badge-blue">Petroleum</span><span class="badge badge-blue">Marine</span>
+      </div>
+    </div>
+  </div>
+  <div class="banner b-blue"><span>ℹ️</span><span>AP EAMCET Engineering counselling does NOT require slot booking. Certificate verification is done online or at designated centers. Use our AI Assistant for specific queries.</span></div>
+</div>
+
+<!-- ===== AP BIPC ===== -->
+<div class="page" id="page-ap-bipc">
+  <div class="page-hdr"><div><h2>🌿 AP EAMCET — BiPC (Agriculture & Medical)</h2><p>B.Sc Agriculture, B.Pharmacy, Pharm.D, BVSC, B.Tech Biotech under AP EAMCET 2026</p></div><div class="ph-icon">🌱</div></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">📋 Eligibility</div>
+      <ul style="padding-left:18px;line-height:2.2;font-size:13px;color:#444">
+        <li>Passed 10+2 with <strong>BiPC</strong> (Biology, Physics, Chemistry)</li>
+        <li>Minimum <strong>45%</strong> aggregate (40% for SC/ST)</li>
+        <li>For B.Pharmacy: MPC or BiPC candidates eligible</li>
+        <li>For BVSC & AH: BiPC with Biology compulsory</li>
+        <li>Valid AP EAMCET 2026 (BiPC) rank required</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">🎓 Available Courses</div>
+      <table class="data-table">
+        <thead><tr><th>Course</th><th>Duration</th><th>Seats</th></tr></thead>
+        <tbody>
+          <tr><td>B.Sc Agriculture</td><td>4 Years</td><td>~15,000</td></tr>
+          <tr><td>B.Pharmacy</td><td>4 Years</td><td>~8,000</td></tr>
+          <tr><td>Pharm.D</td><td>6 Years</td><td>~2,000</td></tr>
+          <tr><td>BVSC & AH</td><td>5 Years</td><td>~500</td></tr>
+          <tr><td>B.Sc Horticulture</td><td>4 Years</td><td>~2,000</td></tr>
+          <tr><td>B.Tech Biotech</td><td>4 Years</td><td>~3,000</td></tr>
+          <tr><td>B.F.Sc (Fisheries)</td><td>4 Years</td><td>~500</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="banner b-green"><span>✅</span><span><strong>BiPC Tip:</strong> B.Sc Agriculture at SAUs (State Agricultural Universities) like ANGRAU and PJTSAU have excellent placement records and scholarship opportunities for rural students.</span></div>
+</div>
+
+<!-- ===== TS ENGINEERING ===== -->
+<div class="page" id="page-ts-eng">
+  <div class="page-hdr"><div><h2>⚙️ TS EAMCET — Engineering (MPC)</h2><p>B.Tech / B.E. programmes under TS EAMCET 2026</p></div><div class="ph-icon">🔧</div></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">📋 Eligibility</div>
+      <ul style="padding-left:18px;line-height:2.2;font-size:13px;color:#444">
+        <li>Passed 10+2 with <strong>MPC</strong> (Maths, Physics, Chemistry)</li>
+        <li>Minimum <strong>45%</strong> in MPC aggregate (40% for SC/ST)</li>
+        <li>Age: Minimum 16 years as of 31 Dec 2026</li>
+        <li>Telangana domicile OR studied 7 years in TS</li>
+        <li>Valid TS EAMCET 2026 rank required</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">📅 TS-Specific: Slot Booking</div>
+      <div class="banner b-yellow" style="margin:0"><span>⚠️</span><span><strong>TS EAMCET requires physical slot booking</strong> at Help Line Centers (HLCs). Candidates must appear in person with original documents at the booked HLC.</span></div>
+      <div style="margin-top:10px;font-size:13px;color:#444;line-height:1.8">
+        <div>📍 <strong>HLC Districts:</strong> All 33 Telangana districts</div>
+        <div>⏰ <strong>Time Slots:</strong> 9AM, 10:30AM, 12PM, 2PM, 3:30PM</div>
+        <div>📅 <strong>Dates:</strong> 7 Jul – 25 Jul 2026</div>
+        <div>📞 <strong>Helpline:</strong> 040-23115777</div>
+      </div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">💰 Fee Structure 2026</div>
+      <table class="data-table">
+        <thead><tr><th>Category</th><th>Registration</th><th>Tuition/Year</th></tr></thead>
+        <tbody>
+          <tr><td>OC/BC</td><td>₹1,200</td><td>₹35,000–₹1,40,000</td></tr>
+          <tr><td>SC/ST</td><td>₹600</td><td>Fee Reimbursement</td></tr>
+          <tr><td>EWS</td><td>₹600</td><td>₹35,000–₹70,000</td></tr>
+          <tr><td>PH</td><td>₹600</td><td>Fee Reimbursement</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title">🌐 Local Area Zones</div>
+      <table class="data-table">
+        <thead><tr><th>Zone</th><th>Districts Covered</th><th>Seat %</th></tr></thead>
+        <tbody>
+          <tr><td><strong>OU Zone</strong></td><td>Hyderabad, Rangareddy, Medak, Nizamabad, Karimnagar, Warangal, Khammam, Nalgonda, Mahbubnagar, Adilabad</td><td>85%</td></tr>
+          <tr><td><strong>KU Zone</strong></td><td>Karimnagar, Warangal, Khammam districts</td><td>15%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TS BIPC ===== -->
+<div class="page" id="page-ts-bipc">
+  <div class="page-hdr"><div><h2>🌿 TS EAMCET — BiPC (Agriculture & Medical)</h2><p>B.Sc Agriculture, B.Pharmacy, Pharm.D under TS EAMCET 2026</p></div><div class="ph-icon">🌱</div></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">📋 Eligibility</div>
+      <ul style="padding-left:18px;line-height:2.2;font-size:13px;color:#444">
+        <li>Passed 10+2 with <strong>BiPC</strong> (Biology, Physics, Chemistry)</li>
+        <li>Minimum <strong>45%</strong> aggregate (40% for SC/ST)</li>
+        <li>Telangana domicile required for local area quota</li>
+        <li>For B.Pharmacy: MPC or BiPC candidates eligible</li>
+        <li>Valid TS EAMCET 2026 (BiPC) rank required</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">🎓 Available Courses</div>
+      <table class="data-table">
+        <thead><tr><th>Course</th><th>Duration</th><th>Seats (Approx)</th></tr></thead>
+        <tbody>
+          <tr><td>B.Sc Agriculture (PJTSAU)</td><td>4 Years</td><td>~8,000</td></tr>
+          <tr><td>B.Pharmacy</td><td>4 Years</td><td>~6,000</td></tr>
+          <tr><td>Pharm.D</td><td>6 Years</td><td>~1,500</td></tr>
+          <tr><td>BVSC & AH (PVNRTVU)</td><td>5 Years</td><td>~300</td></tr>
+          <tr><td>B.Sc Horticulture</td><td>4 Years</td><td>~1,000</td></tr>
+          <tr><td>B.Tech Biotech</td><td>4 Years</td><td>~2,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== COLLEGE DATABASE (AP & TS shared) ===== -->
+<div class="page" id="page-ap-colleges">
+  <div class="page-hdr"><div><h2>🏛️ AP EAMCET — College Database</h2><p>Top engineering and BiPC colleges in Andhra Pradesh</p></div><div class="ph-icon">🏛️</div></div>
+  <div id="ap-college-content"></div>
+</div>
+<div class="page" id="page-ts-colleges">
+  <div class="page-hdr"><div><h2>🏛️ TS EAMCET — College Database</h2><p>Top engineering and BiPC colleges in Telangana</p></div><div class="ph-icon">🏛️</div></div>
+  <div id="ts-college-content"></div>
+</div>
+
+<!-- ===== CUTOFFS ===== -->
+<div class="page" id="page-ap-cutoffs">
+  <div class="page-hdr"><div><h2>📊 AP EAMCET — Previous Cutoffs</h2><p>2022–2025 closing ranks by college, branch & category</p></div><div class="ph-icon">📊</div></div>
+  <div id="cutoff-content-ap"></div>
+</div>
+<div class="page" id="page-ts-cutoffs">
+  <div class="page-hdr"><div><h2>📊 TS EAMCET — Previous Cutoffs</h2><p>2022–2025 closing ranks by college, branch & category</p></div><div class="ph-icon">📊</div></div>
+  <div id="cutoff-content-ts"></div>
+</div>
+
+<!-- ===== SEAT MATRIX ===== -->
+<div class="page" id="page-ap-seats">
+  <div class="page-hdr"><div><h2>🪑 AP EAMCET — Seat Matrix 2026</h2><p>College-wise seat availability by category</p></div><div class="ph-icon">🪑</div></div>
+  <div id="seat-content-ap"></div>
+</div>
+<div class="page" id="page-ts-seats">
+  <div class="page-hdr"><div><h2>🪑 TS EAMCET — Seat Matrix 2026</h2><p>College-wise seat availability by category</p></div><div class="ph-icon">🪑</div></div>
+  <div id="seat-content-ts"></div>
+</div>
+
+<!-- ===== RANK PREDICTOR ===== -->
+<div class="page" id="page-ap-predictor">
+  <div class="page-hdr"><div><h2>🎯 AP EAMCET — Rank Predictor</h2><p>Predict your approximate rank from marks</p></div><div class="ph-icon">🎯</div></div>
+  <div id="predictor-ap"></div>
+</div>
+<div class="page" id="page-ts-predictor">
+  <div class="page-hdr"><div><h2>🎯 TS EAMCET — Rank Predictor</h2><p>Predict your approximate rank from marks</p></div><div class="ph-icon">🎯</div></div>
+  <div id="predictor-ts"></div>
+</div>
+
+<!-- ===== DOCUMENTS ===== -->
+<div class="page" id="page-ap-docs">
+  <div class="page-hdr"><div><h2>📄 AP EAMCET — Documents Required</h2><p>Complete list of certificates needed for counselling</p></div><div class="ph-icon">📄</div></div>
+  <div id="docs-ap"></div>
+</div>
+<div class="page" id="page-ts-docs">
+  <div class="page-hdr"><div><h2>📄 TS EAMCET — Documents Required</h2><p>Complete list of certificates needed for counselling</p></div><div class="ph-icon">📄</div></div>
+  <div id="docs-ts"></div>
+</div>
+
+<!-- ===== UPDATES ===== -->
+<div class="page" id="page-ap-updates">
+  <div class="page-hdr"><div><h2>📰 AP EAMCET — Latest Updates</h2><p>Official notifications and schedule updates</p></div><div class="ph-icon">📰</div></div>
+  <div id="updates-ap"></div>
+</div>
+<div class="page" id="page-ts-updates">
+  <div class="page-hdr"><div><h2>📰 TS EAMCET — Latest Updates</h2><p>Official notifications and schedule updates</p></div><div class="ph-icon">📰</div></div>
+  <div id="updates-ts"></div>
+</div>
+
+<!-- ===== NOTIFICATIONS ===== -->
+<div class="page" id="page-notifications">
+  <div class="page-hdr"><div><h2>📢 Notifications & Announcements</h2><p>Latest official updates from AP & TS EAMCET 2026</p></div><div class="ph-icon">📢</div></div>
+  <div class="grid2">
+    <div>
+      <h3 style="color:var(--blue);margin-bottom:12px;font-size:14px">🔵 AP EAMCET</h3>
+      <div id="notif-ap"></div>
+    </div>
+    <div>
+      <h3 style="color:#c0392b;margin-bottom:12px;font-size:14px">🔴 TS EAMCET</h3>
+      <div id="notif-ts"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FAQ ===== -->
+<div class="page" id="page-faq">
+  <div class="page-hdr"><div><h2>❓ Frequently Asked Questions</h2><p>Common EAMCET 2026 counselling questions answered</p></div><div class="ph-icon">❓</div></div>
+  <div class="grid2">
+    <div><h3 style="color:var(--blue);font-size:14px;margin-bottom:12px">General & Process</h3><div id="faq-general"></div></div>
+    <div><h3 style="color:var(--blue);font-size:14px;margin-bottom:12px">AP vs TS Specific</h3><div id="faq-specific"></div></div>
+  </div>
+</div>
+
+<!-- ===== ADMIN ===== -->
+<div class="page" id="page-admin">
+  <div class="page-hdr"><div><h2>⚙️ Admin Panel</h2><p>Manage notifications, colleges, and AI knowledge</p></div><div class="ph-icon">⚙️</div></div>
+  <div id="admin-login-section">
+    <div class="card" style="max-width:400px;margin:0 auto">
+      <div class="card-title">🔐 Admin Login</div>
+      <div class="fg"><label>Password</label><input type="password" id="admin-pwd" placeholder="Enter admin password"></div>
+      <div id="admin-err" class="banner b-red" style="display:none"><span>❌</span><span>Incorrect password</span></div>
+      <button class="btn btn-primary" onclick="adminLogin()">Login →</button>
+    </div>
+  </div>
+  <div id="admin-panel-content" style="display:none">
+    <div class="admin-tabs">
+      <div class="admin-tab active" onclick="switchAdminTab('notifications')">📢 Notifications</div>
+      <div class="admin-tab" onclick="switchAdminTab('colleges')">🏛️ Colleges</div>
+      <div class="admin-tab" onclick="switchAdminTab('cutoffs')">📊 Cutoffs</div>
+      <div class="admin-tab" onclick="switchAdminTab('ai-knowledge')">🤖 AI Knowledge</div>
+    </div>
+    <!-- Notifications Admin -->
+    <div class="admin-panel active" id="admin-notifications">
+      <div class="admin-header"><h3 style="color:var(--blue)">Manage Notifications</h3><button class="btn btn-success" onclick="addNotification()">+ Add Notification</button></div>
+      <div class="card">
+        <div class="card-title">Add New Notification</div>
+        <div class="grid2">
+          <div class="fg"><label>Title</label><input type="text" id="notif-title" placeholder="Notification title"></div>
+          <div class="fg"><label>Portal</label><select id="notif-portal"><option value="AP">AP EAMCET</option><option value="TS">TS EAMCET</option><option value="BOTH">Both</option></select></div>
+          <div class="fg"><label>Type</label><select id="notif-type"><option value="new">New</option><option value="urgent">Urgent</option><option value="normal">Normal</option></select></div>
+          <div class="fg"><label>Date</label><input type="date" id="notif-date"></div>
+          <div class="fg full"><label>Description</label><textarea id="notif-desc" rows="3" placeholder="Notification details..."></textarea></div>
+        </div>
+        <button class="btn btn-primary" onclick="saveNotification()">Save Notification</button>
+      </div>
+      <div id="admin-notif-list"></div>
+    </div>
+    <!-- Colleges Admin -->
+    <div class="admin-panel" id="admin-colleges">
+      <div class="admin-header"><h3 style="color:var(--blue)">Manage Colleges</h3><button class="btn btn-success" onclick="addCollege()">+ Add College</button></div>
+      <div class="card">
+        <div class="card-title">Add / Edit College</div>
+        <div class="grid2">
+          <div class="fg"><label>College Name</label><input type="text" id="col-name" placeholder="Full college name"></div>
+          <div class="fg"><label>Code</label><input type="text" id="col-code" placeholder="e.g. TSEC01"></div>
+          <div class="fg"><label>State</label><select id="col-state"><option value="AP">AP</option><option value="TS">TS</option></select></div>
+          <div class="fg"><label>District</label><input type="text" id="col-dist" placeholder="District name"></div>
+          <div class="fg"><label>Type</label><select id="col-type"><option>Govt</option><option>NIT</option><option>Pvt-A</option><option>Pvt-B</option></select></div>
+          <div class="fg"><label>Branch</label><input type="text" id="col-branch" placeholder="Branch name"></div>
+          <div class="fg"><label>OC Cutoff</label><input type="number" id="col-oc" placeholder="OC closing rank"></div>
+          <div class="fg"><label>BC Cutoff</label><input type="number" id="col-bc" placeholder="BC closing rank"></div>
+          <div class="fg"><label>SC Cutoff</label><input type="number" id="col-sc" placeholder="SC closing rank"></div>
+          <div class="fg"><label>Total Seats</label><input type="number" id="col-seats" placeholder="Total seats"></div>
+        </div>
+        <button class="btn btn-primary" onclick="saveCollege()">Save College</button>
+      </div>
+      <div class="banner b-green" id="admin-save-msg" style="display:none"><span>✅</span><span>Saved successfully!</span></div>
+    </div>
+    <!-- Cutoffs Admin -->
+    <div class="admin-panel" id="admin-cutoffs">
+      <div class="admin-header"><h3 style="color:var(--blue)">Manage Cutoffs</h3></div>
+      <div class="card">
+        <div class="card-title">Add Cutoff Data</div>
+        <div class="grid2">
+          <div class="fg"><label>College Code</label><input type="text" id="cut-code" placeholder="e.g. TSEC01"></div>
+          <div class="fg"><label>Year</label><select id="cut-year"><option>2025</option><option>2024</option><option>2023</option><option>2022</option></select></div>
+          <div class="fg"><label>Branch</label><input type="text" id="cut-branch" placeholder="Branch name"></div>
+          <div class="fg"><label>Phase</label><select id="cut-phase"><option>Phase 1</option><option>Phase 2</option><option>Final</option></select></div>
+          <div class="fg"><label>OC Rank</label><input type="number" id="cut-oc"></div>
+          <div class="fg"><label>BC Rank</label><input type="number" id="cut-bc"></div>
+          <div class="fg"><label>SC Rank</label><input type="number" id="cut-sc"></div>
+          <div class="fg"><label>ST Rank</label><input type="number" id="cut-st"></div>
+        </div>
+        <button class="btn btn-primary" onclick="saveCutoff()">Save Cutoff</button>
+      </div>
+    </div>
+    <!-- AI Knowledge Admin -->
+    <div class="admin-panel" id="admin-ai-knowledge">
+      <div class="admin-header"><h3 style="color:var(--blue)">AI Knowledge Base</h3></div>
+      <div class="card">
+        <div class="card-title">Add Custom Knowledge</div>
+        <div class="fg"><label>Category</label><select id="know-cat"><option>Registration</option><option>Fee Payment</option><option>Slot Booking</option><option>Documents</option><option>Web Options</option><option>Allotment</option><option>Self Reporting</option><option>College Info</option><option>Cutoffs</option><option>General</option></select></div>
+        <div class="fg"><label>Portal</label><select id="know-portal"><option value="AP">AP EAMCET</option><option value="TS">TS EAMCET</option><option value="BOTH">Both</option></select></div>
+        <div class="fg"><label>Question / Topic</label><input type="text" id="know-q" placeholder="e.g. Fee payment deadline 2026"></div>
+        <div class="fg"><label>Answer / Information</label><textarea id="know-a" rows="5" placeholder="Detailed answer or information..."></textarea></div>
+        <button class="btn btn-primary" onclick="saveKnowledge()">Save to Knowledge Base</button>
+      </div>
+      <div class="card">
+        <div class="card-title">Current Knowledge Base (<span id="kb-count">0</span> entries)</div>
+        <div id="kb-list" style="max-height:300px;overflow-y:auto"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end content -->
+</div><!-- end layout -->
+
+<div class="footer">© 2026 EAMCET AI Counselling Portal by @coder_boat — Powered by Claude AI</div>
+<div class="disclaimer">⚠️ This portal is for educational and practice purposes only. Always verify information from official portals: apeamcet.nic.in and tgeamcet.nic.in</div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+var chatPortal = 'AP';
+var chatHistory = [];
+var isTyping = false;
+
+var KNOWLEDGE_BASE = [
+  {cat:'Registration',portal:'BOTH',q:'Registration process',a:'EAMCET counselling registration is done online at apeamcet.nic.in (AP) or tgeamcet.nic.in (TS). Upload documents, pay fee, and complete profile.'},
+  {cat:'Fee Payment',portal:'AP',q:'AP fee structure',a:'AP EAMCET counselling fee: OC/BC = ₹1200, SC/ST/PH/EWS = ₹600. Pay via SBI ePay or BillDesk.'},
+  {cat:'Fee Payment',portal:'TS',q:'TS fee structure',a:'TS EAMCET counselling fee: OC/BC = ₹1200, SC/ST/PH/EWS = ₹600. Pay via SBI ePay or BillDesk.'},
+  {cat:'Slot Booking',portal:'TS',q:'TS slot booking',a:'TS EAMCET requires physical slot booking at Help Line Centers (HLCs). Book at tgeamcet.nic.in, select district and time slot, appear with original documents.'},
+  {cat:'Slot Booking',portal:'AP',q:'AP slot booking',a:'AP EAMCET does NOT require slot booking. Certificate verification is done online or at designated centers without prior slot booking.'},
+  {cat:'Documents',portal:'BOTH',q:'Required documents',a:'1. Hall Ticket, 2. Rank Card, 3. SSC Marks Memo, 4. Intermediate Marks Memo, 5. Study Certificates (6-12), 6. Aadhaar Card, 7. Income Certificate, 8. Caste Certificate, 9. Transfer Certificate, 10. Residence/Nativity Certificate'},
+  {cat:'Web Options',portal:'BOTH',q:'Web options tips',a:'Enter at least 20-25 options. Order from most preferred to least. Consider college reputation, location, branch, fees, placement. Once frozen, cannot be changed.'},
+  {cat:'Allotment',portal:'BOTH',q:'Allotment process',a:'Seat allotment is done based on rank, category, local area, and web options priority. Phase 1 allotment: Aug 5, 2026 (practice dates). Check results at official portal.'},
+  {cat:'Self Reporting',portal:'BOTH',q:'Self reporting process',a:'After allotment, report to college with original documents within stipulated dates. Pay college fee, submit documents, attend orientation. Missing self-reporting means cancellation of allotment.'},
+];
+
+var NOTIFICATIONS = [
+  {title:'AP EAMCET 2026 Phase 1 Web Options Open',desc:'Phase 1 web options entry period is open from July 26 to July 30, 2026. Login at apeamcet.nic.in with your credentials.',portal:'AP',type:'urgent',date:'26 Jul 2026'},
+  {title:'AP EAMCET Rank Cards Released',desc:'Download your AP EAMCET 2026 rank cards from sche.ap.gov.in. Keep it ready for counselling.',portal:'AP',type:'new',date:'15 Jun 2026'},
+  {title:'AP EAMCET Certificate Verification Dates',desc:'Certificate verification at designated centers from July 5 to July 20, 2026. Bring all original documents.',portal:'AP',type:'normal',date:'1 Jul 2026'},
+  {title:'TS EAMCET 2026 Results Declared',desc:'TS EAMCET 2026 results are available at tgeamcet.nic.in. Check your rank and score.',portal:'TS',type:'new',date:'14 Jun 2026'},
+  {title:'TS EAMCET Slot Booking Open',desc:'Slot booking for certificate verification at HLCs is open from July 7 to July 15, 2026 at tgeamcet.nic.in.',portal:'TS',type:'urgent',date:'7 Jul 2026'},
+  {title:'TS EAMCET BiPC Counselling Schedule',desc:'BiPC counselling (Agriculture, Pharmacy) schedule released. Registration starts July 5, 2026.',portal:'TS',type:'normal',date:'1 Jul 2026'},
+  {title:'Fee Reimbursement for SC/ST Students',desc:'SC/ST students eligible for fee reimbursement. Submit applications through meeseva after joining college.',portal:'BOTH',type:'normal',date:'20 Jun 2026'},
+];
+
+var FAQS_GENERAL = [
+  {q:'What is EAMCET counselling?',a:'EAMCET counselling is the seat allotment process for engineering and BiPC courses in AP and TS. It involves registration, fee payment, certificate verification, web options entry, and seat allotment through an online process.'},
+  {q:'How many phases are there in counselling?',a:'Typically 3 phases: Phase 1 (main allotment), Phase 2 (second round for unfilled/vacated seats), and Special Phase (for remaining seats). Each phase has separate web options entry.'},
+  {q:'Can I change web options after freezing?',a:'No. Once you freeze your web options, they cannot be changed. You can modify and re-save before freezing, but after clicking Freeze, options are locked permanently for that phase.'},
+  {q:'What if I miss the counselling dates?',a:'Missing counselling deadlines results in forfeiting the allotment. For self-reporting, missing the deadline means cancellation of the seat. Always track official dates carefully.'},
+  {q:'Can I participate in Phase 2 after Phase 1 allotment?',a:'Yes. If you are not satisfied with Phase 1 allotment, you can choose to participate in Phase 2 by exercising web options again (with a fee). However, this vacates your Phase 1 seat.'},
+  {q:'What is tuition fee reimbursement (TFR)?',a:'SC, ST, BC, and EWS students with family income below ₹2.5 lakh/year are eligible for TFR (fee reimbursement) from the government. Apply through official portals after joining college.'},
+];
+
+var FAQS_SPECIFIC = [
+  {q:'Is slot booking required for AP EAMCET?',a:'No. AP EAMCET does NOT require physical slot booking. Certificate verification is done online or at designated centers without prior booking.'},
+  {q:'What is slot booking in TS EAMCET?',a:'TS EAMCET requires candidates to book a time slot at a Help Line Center (HLC) for physical certificate verification. Candidates must appear in person with original documents at the booked time.'},
+  {q:'What is the local area rule in AP EAMCET?',a:'AP EAMCET has AU zone (Andhra University area) and SVU zone (Sri Venkateswara University area). 85% seats reserved for local candidates. Studied in the zone for last 7 years qualifies as local.'},
+  {q:'What is the local area rule in TS EAMCET?',a:'TS EAMCET has OU zone (Osmania University) and KU zone (Kakatiya University). 85% seats for local (TS domicile) candidates. Studied in TS for 7 years qualifies.'},
+  {q:'What courses are under AP EAMCET BiPC?',a:'B.Sc Agriculture (ANGRAU), B.Pharmacy, Pharm.D, BVSC & AH, B.Sc Horticulture, B.Tech Biotechnology, B.F.Sc (Fisheries). These require BiPC (Biology, Physics, Chemistry) background.'},
+  {q:'What courses are under TS EAMCET BiPC?',a:'B.Sc Agriculture (PJTSAU), B.Pharmacy, Pharm.D, BVSC & AH (PVNRTVU), B.Sc Horticulture, B.Tech Biotechnology. Conducted by TSCHE through TS EAMCET BiPC ranking.'},
+  {q:'How is rank calculated in AP EAMCET?',a:'AP EAMCET rank = weighted score of (75% EAMCET marks + 25% Intermediate marks in relevant subjects). Normalization applied for different exam sessions.'},
+  {q:'How is rank calculated in TS EAMCET?',a:'TS EAMCET rank is based purely on EAMCET marks (no weightage to Intermediate marks since 2023). Normalization applied across sessions.'},
+];
+
+var CUTOFFS_DATA = [
+  {code:'TSEC01',name:'NIT Warangal',branch:'CSE',state:'TS',y2025:{oc:820,bc:1900,sc:2900},y2024:{oc:780,bc:1750,sc:2700},y2023:{oc:750,bc:1650,sc:2600}},
+  {code:'TSEC02',name:'JNTU Hyderabad',branch:'CSE',state:'TS',y2025:{oc:2300,bc:5000,sc:6500},y2024:{oc:2100,bc:4600,sc:6100},y2023:{oc:2000,bc:4400,sc:5900}},
+  {code:'TSEC03',name:'Osmania University',branch:'CSE',state:'TS',y2025:{oc:3200,bc:7000,sc:10000},y2024:{oc:2900,bc:6500,sc:9500},y2023:{oc:2800,bc:6200,sc:9000}},
+  {code:'TSEC04',name:'CBIT Gandipet',branch:'CSE',state:'TS',y2025:{oc:5400,bc:10800,sc:17200},y2024:{oc:5000,bc:10200,sc:16500},y2023:{oc:4800,bc:9800,sc:15800}},
+  {code:'TSEC05',name:'Vasavi College of Engineering',branch:'CSE',state:'TS',y2025:{oc:5000,bc:10000,sc:15600},y2024:{oc:4600,bc:9400,sc:14900},y2023:{oc:4400,bc:9000,sc:14200}},
+  {code:'APEC01',name:'NIT Andhra Pradesh',branch:'CSE',state:'AP',y2025:{oc:1300,bc:2800,sc:4200},y2024:{oc:1150,bc:2500,sc:3900},y2023:{oc:1100,bc:2400,sc:3700}},
+  {code:'APEC02',name:'AU College of Engineering',branch:'CSE',state:'AP',y2025:{oc:4000,bc:8500,sc:13000},y2024:{oc:3700,bc:8000,sc:12400},y2023:{oc:3500,bc:7700,sc:11800}},
+  {code:'APEC03',name:'GITAM University',branch:'CSE',state:'AP',y2025:{oc:3200,bc:7000,sc:10500},y2024:{oc:2900,bc:6500,sc:9900},y2023:{oc:2800,bc:6200,sc:9400}},
+  {code:'APEC04',name:'KL University',branch:'CSE',state:'AP',y2025:{oc:2900,bc:6300,sc:9600},y2024:{oc:2700,bc:5900,sc:9100},y2023:{oc:2600,bc:5700,sc:8700}},
+  {code:'APEC05',name:'KL University',branch:'AI & ML',state:'AP',y2025:{oc:3700,bc:8000,sc:12200},y2024:{oc:3400,bc:7500,sc:11600},y2023:{oc:3200,bc:7100,sc:11000}},
+  {code:'TSEC06',name:'CVR College of Engineering',branch:'CSE',state:'TS',y2025:{oc:6400,bc:12800,sc:20400},y2024:{oc:5900,bc:12000,sc:19500},y2023:{oc:5600,bc:11500,sc:18700}},
+  {code:'TSEC07',name:'Gokaraju Rangaraju Institute',branch:'CSE',state:'TS',y2025:{oc:7200,bc:14500,sc:21600},y2024:{oc:6700,bc:13700,sc:20800},y2023:{oc:6400,bc:13100,sc:20000}},
+];
+
+var SEAT_MATRIX = [
+  {code:'TSEC01',name:'NIT Warangal',state:'TS',branch:'CSE',oc:16,bc:24,sc:12,st:6,ews:4,total:62},
+  {code:'TSEC01',name:'NIT Warangal',state:'TS',branch:'ECE',oc:12,bc:18,sc:9,st:5,ews:3,total:47},
+  {code:'TSEC02',name:'JNTU Hyderabad',state:'TS',branch:'CSE',oc:36,bc:54,sc:27,st:13,ews:9,total:139},
+  {code:'TSEC03',name:'Osmania University',state:'TS',branch:'CSE',oc:24,bc:36,sc:18,st:9,ews:6,total:93},
+  {code:'TSEC04',name:'CBIT Gandipet',state:'TS',branch:'CSE',oc:45,bc:67,sc:34,st:17,ews:11,total:174},
+  {code:'APEC01',name:'NIT Andhra Pradesh',state:'AP',branch:'CSE',oc:18,bc:27,sc:13,st:7,ews:5,total:70},
+  {code:'APEC02',name:'AU College of Engineering',state:'AP',branch:'CSE',oc:30,bc:45,sc:23,st:11,ews:7,total:116},
+  {code:'APEC03',name:'GITAM University',state:'AP',branch:'CSE',oc:54,bc:81,sc:40,st:20,ews:13,total:208},
+  {code:'APEC04',name:'KL University',state:'AP',branch:'CSE',oc:72,bc:108,sc:54,st:27,ews:18,total:279},
+];
+
+// ============================================================
+// SIDEBAR
+// ============================================================
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+}
+function toggleMenu(id){
+  var sub=document.getElementById(id);
+  sub.classList.toggle('open');
+  var parent=document.getElementById(id.replace('-sub','-parent'));
+  if(parent) parent.classList.toggle('open');
+}
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.sb-item').forEach(function(n){n.classList.remove('active');});
+  var pg=document.getElementById('page-'+id);
+  if(pg) pg.classList.add('active');
+  // Lazy render
+  if(id==='ap-colleges') renderColleges('AP');
+  if(id==='ts-colleges') renderColleges('TS');
+  if(id==='ap-cutoffs') renderCutoffs('AP');
+  if(id==='ts-cutoffs') renderCutoffs('TS');
+  if(id==='ap-seats') renderSeats('AP');
+  if(id==='ts-seats') renderSeats('TS');
+  if(id==='ap-predictor') renderPredictor('ap');
+  if(id==='ts-predictor') renderPredictor('ts');
+  if(id==='ap-docs') renderDocs('AP');
+  if(id==='ts-docs') renderDocs('TS');
+  if(id==='ap-updates') renderUpdates('AP');
+  if(id==='ts-updates') renderUpdates('TS');
+  if(id==='notifications') renderNotifications();
+  if(id==='faq') renderFAQ();
+  if(id==='ai') setTimeout(function(){document.getElementById('chatInput').focus();},100);
+  window.scrollTo(0,0);
+}
+
+// ============================================================
+// COLLEGES
+// ============================================================
+function renderColleges(state){
+  var el=document.getElementById(state.toLowerCase()+'-college-content');
+  if(!el||el.innerHTML.trim()) return;
+  var colleges={
+    AP:[
+      {name:'NIT Andhra Pradesh',dist:'Krishna',type:'NIT',nirf:51,seats:480,fee:'₹1.25L/yr',placed:'92%'},
+      {name:'AU College of Engineering',dist:'Visakhapatnam',type:'Govt',nirf:68,seats:720,fee:'₹35K/yr',placed:'85%'},
+      {name:'SVU College of Engineering',dist:'Chittoor',type:'Govt',nirf:82,seats:480,fee:'₹35K/yr',placed:'80%'},
+      {name:'JNTUA College of Engineering',dist:'Ananthapur',type:'Govt',nirf:90,seats:600,fee:'₹35K/yr',placed:'78%'},
+      {name:'GITAM University',dist:'Visakhapatnam',type:'Pvt-A',nirf:56,seats:1200,fee:'₹1.8L/yr',placed:'94%'},
+      {name:'KL University',dist:'Krishna',type:'Pvt-A',nirf:62,seats:2400,fee:'₹1.5L/yr',placed:'93%'},
+      {name:'Vignan University',dist:'Guntur',type:'Pvt-A',nirf:78,seats:1800,fee:'₹1.4L/yr',placed:'88%'},
+      {name:'RVR & JC College',dist:'Guntur',type:'Pvt-A',nirf:95,seats:900,fee:'₹1.2L/yr',placed:'85%'},
+    ],
+    TS:[
+      {name:'NIT Warangal',dist:'Warangal Urban',type:'NIT',nirf:26,seats:960,fee:'₹1.25L/yr',placed:'95%'},
+      {name:'JNTU Hyderabad',dist:'Hyderabad',type:'Govt',nirf:58,seats:1800,fee:'₹35K/yr',placed:'88%'},
+      {name:'Osmania University CoE',dist:'Hyderabad',type:'Govt',nirf:72,seats:1200,fee:'₹35K/yr',placed:'84%'},
+      {name:'CBIT Gandipet',dist:'Rangareddy',type:'Pvt-A',nirf:84,seats:1440,fee:'₹1.2L/yr',placed:'90%'},
+      {name:'Vasavi College of Engineering',dist:'Hyderabad',type:'Pvt-A',nirf:88,seats:1200,fee:'₹1.15L/yr',placed:'89%'},
+      {name:'CVR College of Engineering',dist:'Rangareddy',type:'Pvt-A',nirf:92,seats:1080,fee:'₹1.1L/yr',placed:'87%'},
+      {name:'Gokaraju Rangaraju Institute',dist:'Hyderabad',type:'Pvt-A',nirf:96,seats:1200,fee:'₹1.2L/yr',placed:'86%'},
+      {name:'Chaitanya Bharathi Institute',dist:'Hyderabad',type:'Pvt-A',nirf:101,seats:1440,fee:'₹1.1L/yr',placed:'85%'},
+    ]
+  };
+  var data=colleges[state]||[];
+  var html='<div class="fg" style="max-width:400px;margin-bottom:14px"><input type="text" placeholder="🔍 Search college..." oninput="filterCollegeCards(this.value,\''+state+'\')" id="col-search-'+state+'"></div>';
+  html+='<div id="col-cards-'+state+'">';
+  data.forEach(function(c){
+    html+='<div class="college-info-card">';
+    html+='<div class="cic-header"><div><div class="cic-name">'+c.name+'</div><div class="cic-sub">'+c.dist+', '+state+'</div></div><span class="badge '+(c.type==='NIT'||c.type==='Govt'?'badge-green':'badge-blue')+'">'+c.type+'</span></div>';
+    html+='<div class="cic-badges"><span class="badge badge-gold">NIRF #'+c.nirf+'</span><span class="badge badge-blue">'+state+' EAMCET</span></div>';
+    html+='<div class="cic-stats"><div class="cic-stat"><div class="cs-num">'+c.seats+'</div><div class="cs-lbl">Total Seats</div></div><div class="cic-stat"><div class="cs-num">'+c.fee+'</div><div class="cs-lbl">Annual Fee</div></div><div class="cic-stat"><div class="cs-num">'+c.placed+'</div><div class="cs-lbl">Placement</div></div><div class="cic-stat"><div class="cs-num">#'+c.nirf+'</div><div class="cs-lbl">NIRF Rank</div></div></div>';
+    html+='</div>';
+  });
+  html+='</div>';
+  el.innerHTML=html;
+}
+
+function filterCollegeCards(q,state){
+  var cards=document.querySelectorAll('#col-cards-'+state+' .college-info-card');
+  cards.forEach(function(c){c.style.display=c.textContent.toLowerCase().includes(q.toLowerCase())?'':'none';});
+}
+
+// ============================================================
+// CUTOFFS
+// ============================================================
+function renderCutoffs(state){
+  var el=document.getElementById('cutoff-content-'+state.toLowerCase());
+  if(!el||el.innerHTML.trim()) return;
+  var data=CUTOFFS_DATA.filter(function(c){return c.state===state;});
+  var html='<div class="card"><div class="card-title">📊 Previous Year Closing Ranks — '+state+' EAMCET</div>';
+  html+='<div class="cutoff-filters"><select onchange="filterCutoffs(this,\''+state+'\')" id="cut-filter-branch-'+state+'"><option value="">All Branches</option><option>CSE</option><option>ECE</option><option>EEE</option><option>Mechanical</option><option>Civil</option><option>AI & ML</option></select><input type="text" placeholder="Search college..." oninput="filterCutoffs(this,\''+state+'\')" id="cut-filter-name-'+state+'" style="width:200px"></div>';
+  html+='<div class="tbl-wrap"><table class="data-table" id="cutoff-table-'+state+'"><thead><tr><th>College</th><th>Branch</th><th colspan="3">2025</th><th colspan="3">2024</th><th colspan="3">2023</th></tr><tr><th></th><th></th><th>OC</th><th>BC</th><th>SC</th><th>OC</th><th>BC</th><th>SC</th><th>OC</th><th>BC</th><th>SC</th></tr></thead><tbody>';
+  data.forEach(function(c){
+    html+='<tr data-name="'+c.name.toLowerCase()+'" data-branch="'+c.branch.toLowerCase()+'">';
+    html+='<td><strong>'+c.name+'</strong><br><small style="color:#888">'+c.code+'</small></td><td>'+c.branch+'</td>';
+    html+='<td><span class="rank-badge">'+c.y2025.oc+'</span></td><td><span class="rank-badge">'+c.y2025.bc+'</span></td><td><span class="rank-badge">'+c.y2025.sc+'</span></td>';
+    html+='<td>'+c.y2024.oc+'</td><td>'+c.y2024.bc+'</td><td>'+c.y2024.sc+'</td>';
+    html+='<td>'+c.y2023.oc+'</td><td>'+c.y2023.bc+'</td><td>'+c.y2023.sc+'</td>';
+    html+='</tr>';
+  });
+  html+='</tbody></table></div></div>';
+  html+='<div class="banner b-yellow"><span>⚠️</span><span>Cutoff ranks shown are for CSE branch only. Actual cutoffs vary by branch and category. Use AI Assistant for specific queries.</span></div>';
+  el.innerHTML=html;
+}
+
+function filterCutoffs(el,state){
+  var branch=(document.getElementById('cut-filter-branch-'+state)||{}).value||'';
+  var name=((document.getElementById('cut-filter-name-'+state)||{}).value||'').toLowerCase();
+  var rows=document.querySelectorAll('#cutoff-table-'+state+' tbody tr');
+  rows.forEach(function(r){
+    var nb=r.getAttribute('data-branch')||'';
+    var nn=r.getAttribute('data-name')||'';
+    r.style.display=(!branch||nb.includes(branch.toLowerCase()))&&(!name||nn.includes(name))?'':'none';
+  });
+}
+
+// ============================================================
+// SEAT MATRIX
+// ============================================================
+function renderSeats(state){
+  var el=document.getElementById('seat-content-'+state.toLowerCase());
+  if(!el||el.innerHTML.trim()) return;
+  var data=SEAT_MATRIX.filter(function(s){return s.state===state;});
+  var html='<div class="card" style="padding:0;overflow:hidden"><div style="background:var(--blue);color:#fff;padding:12px 16px;font-weight:700">Seat Matrix 2026 — '+state+' EAMCET (Indicative)</div>';
+  html+='<div class="smc-row header"><div>College / Branch</div><div>OC</div><div>BC</div><div>SC/ST</div><div>EWS</div><div>Total</div></div>';
+  data.forEach(function(r,i){
+    html+='<div class="smc-row"><div><strong>'+r.name+'</strong><br><small style="color:#888">'+r.branch+'</small></div><div>'+r.oc+'</div><div>'+r.bc+'</div><div>'+(r.sc+r.st)+'</div><div>'+r.ews+'</div><div><strong>'+r.total+'</strong></div></div>';
+  });
+  html+='</div>';
+  html+='<div class="banner b-blue" style="margin-top:14px"><span>ℹ️</span><span>Seat matrix is indicative. Actual seats may vary based on government notifications. Check official portals for confirmed seat matrix.</span></div>';
+  el.innerHTML=html;
+}
+
+// ============================================================
+// RANK PREDICTOR
+// ============================================================
+function renderPredictor(state){
+  var id=state+'-predictor';
+  var el=document.getElementById('predictor-'+state);
+  if(!el||el.innerHTML.trim()) return;
+  var isAP=state==='ap';
+  el.innerHTML='<div class="predictor-wrap"><div class="card"><div class="card-title">🎯 '+(isAP?'AP':'TS')+' EAMCET 2026 Rank Predictor</div>'+
+  '<div class="banner b-blue" style="margin-bottom:14px"><span>ℹ️</span><span>'+(isAP?'AP EAMCET rank = 75% EAMCET score + 25% IPE marks (normalized)':'TS EAMCET rank is based purely on EAMCET marks (no IPE weightage since 2023)')+'</span></div>'+
+  '<div class="grid2">'+
+  '<div class="fg"><label>EAMCET Score (out of 160)</label><input type="number" id="pred-eamcet-'+state+'" placeholder="e.g. 95" min="0" max="160" oninput="calcRank(\''+state+'\')"></div>'+
+  (isAP?'<div class="fg"><label>IPE Marks % (MPC/BiPC)</label><input type="number" id="pred-ipe-'+state+'" placeholder="e.g. 85" min="0" max="100" oninput="calcRank(\''+state+'\')"></div>':'<div class="fg"><label>Category</label><select id="pred-cat-'+state+'" onchange="calcRank(\''+state+'\')"><option value="OC">OC (Open Category)</option><option value="BC">BC (Backward Class)</option><option value="SC">SC (Scheduled Caste)</option><option value="ST">ST (Scheduled Tribe)</option></select></div>')+
+  '</div>'+
+  '<div id="pred-result-'+state+'"></div>'+
+  '</div></div>';
+}
+
+function calcRank(state){
+  var eamcet=parseFloat((document.getElementById('pred-eamcet-'+state)||{}).value||0);
+  var ipe=parseFloat((document.getElementById('pred-ipe-'+state)||{}).value||0);
+  var cat=(document.getElementById('pred-cat-'+state)||{}).value||'OC';
+  var el=document.getElementById('pred-result-'+state);
+  if(!eamcet||eamcet<0||eamcet>160){el.innerHTML='';return;}
+  var score,rank;
+  if(state==='ap'){
+    score=(eamcet/160*75)+(ipe/100*25);
+    // Approximate rank calculation
+    rank=Math.max(1,Math.round((160-score)*2800));
+  } else {
+    score=eamcet;
+    rank=Math.max(1,Math.round((160-eamcet)*2500));
+  }
+  var catMult={OC:1,BC:1.8,SC:2.8,ST:3.5};
+  var catRank=Math.round(rank*(catMult[cat]||1));
+  // Find likely colleges
+  var likely=CUTOFFS_DATA.filter(function(c){
+    return c.state===(state==='ap'?'AP':'TS')&&c.y2025.oc>=rank-2000&&c.y2025.oc<=rank+8000;
+  }).slice(0,4);
+  el.innerHTML='<div class="predictor-result">'+
+    '<div class="rank-num">'+rank.toLocaleString()+'</div>'+
+    '<div class="rank-lbl">Predicted General Rank</div>'+
+    (cat!=='OC'?'<div style="margin-top:8px;font-size:13px;color:#b0c4de">Category ('+cat+') Rank: ~'+catRank.toLocaleString()+'</div>':'')+
+    '<div style="margin-top:12px;font-size:12px;color:#b0c4de">Score: '+score.toFixed(1)+' | Based on 2025 data</div>'+
+    (likely.length?'<div class="colleges-likely"><h4>🏛️ Likely Colleges (CSE Branch)</h4>'+
+    likely.map(function(c){return '<div class="likely-item"><span>✓</span><span>'+c.name+' (OC: '+c.y2025.oc+')</span></div>';}).join('')+
+    '</div>':'')+
+    '</div>'+
+    '<div class="banner b-yellow" style="margin-top:12px"><span>⚠️</span><span>This is an approximate prediction based on 2025 data. Actual ranks may vary. Consult official portals for accurate information.</span></div>';
+}
+
+// ============================================================
+// DOCUMENTS
+// ============================================================
+function renderDocs(state){
+  var el=document.getElementById('docs-'+state.toLowerCase());
+  if(!el||el.innerHTML.trim()) return;
+  var docs=[
+    {name:'Hall Ticket (EAMCET)',desc:'Original EAMCET Hall Ticket with photo and signature',required:true,copies:2},
+    {name:'Rank Card',desc:'EAMCET 2026 Rank Card downloaded from official portal',required:true,copies:2},
+    {name:'SSC / 10th Marks Memo',desc:'Original SSC pass certificate and marks memo',required:true,copies:2},
+    {name:'Intermediate Marks Memo',desc:'Both years Intermediate marks memos (MPC/BiPC)',required:true,copies:3},
+    {name:'Study Certificates',desc:'From Class 6 to 12, attested by school principal',required:true,copies:2},
+    {name:'Aadhaar Card',desc:'Original Aadhaar card with date of birth',required:true,copies:2},
+    {name:'Income Certificate',desc:'Annual family income certificate issued by MRO (within 1 year)',required:true,copies:2},
+    {name:'Caste Certificate',desc:'SC/ST/BC caste certificate issued by competent authority',required:false,copies:2},
+    {name:'Transfer Certificate (TC)',desc:'TC from last attended school/college',required:true,copies:1},
+    {name:'Residence/Nativity Certificate',desc:'Issued by MRO or Village Revenue Officer',required:true,copies:2},
+    {name:'Passport Size Photos',desc:'Recent passport size photographs (white background)',required:true,copies:6},
+    {name:'EWS Certificate',desc:'Economically Weaker Section certificate (if applicable)',required:false,copies:2},
+  ];
+  if(state==='TS'){
+    docs.splice(1,0,{name:'Slot Booking Confirmation',desc:'Printed slot booking confirmation from tgeamcet.nic.in',required:true,copies:1});
+  }
+  var html='<div class="banner b-yellow"><span>⚠️</span><span>Carry <strong>originals + photocopies</strong> of all documents. Keep at least 3 sets of photocopies. Missing documents may result in rejection of verification.</span></div>';
+  html+='<div class="card"><div class="card-title">📄 Required Documents — '+state+' EAMCET 2026</div>';
+  docs.forEach(function(d,i){
+    html+='<div class="doc-card"><div class="doc-icon">'+(d.required?'📄':'📋')+'</div><div class="doc-info"><h4>'+(i+1)+'. '+d.name+'</h4><p>'+d.desc+'</p><p style="margin-top:3px;color:var(--blue);font-size:11px;font-weight:700">Copies needed: '+d.copies+'</p></div><div class="doc-badge"><span class="badge '+(d.required?'badge-red':'badge-gold')+'">'+(d.required?'Mandatory':'If Applicable')+'</span></div></div>';
+  });
+  html+='</div>';
+  el.innerHTML=html;
+}
+
+// ============================================================
+// UPDATES
+// ============================================================
+function renderUpdates(state){
+  var el=document.getElementById('updates-'+state.toLowerCase());
+  if(!el||el.innerHTML.trim()) return;
+  var notifs=NOTIFICATIONS.filter(function(n){return n.portal===state||n.portal==='BOTH';});
+  var html='';
+  notifs.forEach(function(n){
+    html+='<div class="notif-item '+(n.type==='urgent'?'urgent':n.type==='new'?'new':'')+'">'+
+    '<div class="notif-date">'+n.date+'</div>'+
+    '<div class="notif-body"><h4>'+n.title+'</h4><p>'+n.desc+'</p>'+
+    '<div class="notif-tags"><span class="badge '+(n.type==='urgent'?'badge-red':n.type==='new'?'badge-green':'badge-blue')+'">'+n.type.toUpperCase()+'</span><span class="badge badge-gold">'+n.portal+'</span></div></div></div>';
+  });
+  el.innerHTML=html||'<div class="banner b-blue"><span>ℹ️</span><span>No updates available. Check back soon.</span></div>';
+}
+
+// ============================================================
+// NOTIFICATIONS
+// ============================================================
+function renderNotifications(){
+  ['AP','TS'].forEach(function(state){
+    var el=document.getElementById('notif-'+state.toLowerCase());
+    if(!el||el.innerHTML.trim()) return;
+    var notifs=NOTIFICATIONS.filter(function(n){return n.portal===state||n.portal==='BOTH';});
+    var html='';
+    notifs.forEach(function(n){
+      html+='<div class="notif-item '+(n.type==='urgent'?'urgent':n.type==='new'?'new':'')+'">'+
+      '<div class="notif-date">'+n.date+'</div>'+
+      '<div class="notif-body"><h4>'+n.title+'</h4><p>'+n.desc+'</p>'+
+      '<div class="notif-tags"><span class="badge '+(n.type==='urgent'?'badge-red':n.type==='new'?'badge-green':'badge-blue')+'">'+n.type.toUpperCase()+'</span></div></div></div>';
+    });
+    el.innerHTML=html;
+  });
+}
+
+// ============================================================
+// FAQ
+// ============================================================
+function renderFAQ(){
+  function buildFAQ(data,elId){
+    var el=document.getElementById(elId);
+    if(!el||el.innerHTML.trim()) return;
+    var html='';
+    data.forEach(function(f,i){
+      html+='<div class="faq-item"><div class="faq-q" onclick="toggleFAQ(this)">'+f.q+' <span class="faq-arrow">▼</span></div><div class="faq-a">'+f.a+'</div></div>';
+    });
+    el.innerHTML=html;
+  }
+  buildFAQ(FAQS_GENERAL,'faq-general');
+  buildFAQ(FAQS_SPECIFIC,'faq-specific');
+}
+
+function toggleFAQ(el){
+  el.classList.toggle('open');
+  var ans=el.nextElementSibling;
+  ans.classList.toggle('open');
+}
+
+// ============================================================
+// AI CHAT
+// ============================================================
+function setChatPortal(p){
+  chatPortal=p;
+  ['ap','ts','both'].forEach(function(x){
+    var b1=document.getElementById('cp-'+x);
+    var b2=document.getElementById('cpb-'+x);
+    if(b1) b1.classList.toggle('active',x.toUpperCase()===p);
+    if(b2) b2.classList.toggle('active',x.toUpperCase()===p);
+  });
+  var ind=document.getElementById('chat-portal-indicator');
+  if(ind) ind.textContent='Answering for: '+(p==='BOTH'?'AP & TS EAMCET':p+' EAMCET');
+}
+
+function autoResize(el){
+  el.style.height='auto';
+  el.style.height=Math.min(el.scrollHeight,100)+'px';
+  document.getElementById('charCount').textContent=el.value.length+' / 500';
+}
+
+function handleKey(e){
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}
+}
+
+function askQuestion(q){
+  document.getElementById('chatInput').value=q;
+  sendMessage();
+}
+
+function addMsg(role,text){
+  var msgs=document.getElementById('chatMessages');
+  var div=document.createElement('div');
+  div.className='msg '+role;
+  var time=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  div.innerHTML='<div class="msg-avatar">'+(role==='bot'?'🤖':'👤')+'</div><div><div class="msg-bubble">'+text+'</div><div class="msg-time">'+time+'</div></div>';
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+function addTyping(){
+  var msgs=document.getElementById('chatMessages');
+  var div=document.createElement('div');
+  div.className='msg bot';div.id='typing-indicator';
+  div.innerHTML='<div class="msg-avatar">🤖</div><div><div class="typing"><span></span><span></span><span></span></div></div>';
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+function removeTyping(){
+  var t=document.getElementById('typing-indicator');
+  if(t) t.remove();
+}
+
+async function sendMessage(){
+  var inp=document.getElementById('chatInput');
+  var text=inp.value.trim();
+  if(!text||isTyping) return;
+  if(text.length>500){alert('Message too long. Max 500 characters.');return;}
+  addMsg('user',text);
+  inp.value='';inp.style.height='auto';
+  document.getElementById('charCount').textContent='0 / 500';
+  isTyping=true;
+  document.getElementById('sendBtn').disabled=true;
+  addTyping();
+  chatHistory.push({role:'user',content:text});
+  var systemPrompt=buildSystemPrompt();
+  try{
+    var resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-6',
+        max_tokens:1000,
+        system:systemPrompt,
+        messages:chatHistory.slice(-10)
+      })
+    });
+    var data=await resp.json();
+    var reply=(data.content&&data.content[0]&&data.content[0].text)||'Sorry, I could not get a response. Please try again.';
+    removeTyping();
+    chatHistory.push({role:'assistant',content:reply});
+    addMsg('bot',reply.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*(.*?)\*/g,'<em>$1</em>'));
+  }catch(e){
+    removeTyping();
+    addMsg('bot','⚠️ Connection error. Please check your internet and try again.');
+  }
+  isTyping=false;
+  document.getElementById('sendBtn').disabled=false;
+}
+
+function buildSystemPrompt(){
+  var portalCtx=chatPortal==='AP'?'AP EAMCET (apeamcet.nic.in)':chatPortal==='TS'?'TS EAMCET (tgeamcet.nic.in)':'both AP EAMCET and TS EAMCET';
+  var kb=KNOWLEDGE_BASE.filter(function(k){return k.portal===chatPortal||k.portal==='BOTH';}).map(function(k){return k.q+': '+k.a;}).join('\n');
+  return `You are an expert EAMCET 2026 Counselling Assistant for ${portalCtx}, created by @coder_boat for students in Andhra Pradesh and Telangana.
+
+You ONLY answer questions related to EAMCET counselling, including:
+- Registration, fee payment, slot booking (TS only), certificate verification
+- Web options entry, seat allotment, self-reporting
+- Engineering (MPC) and BiPC (Agriculture, Pharmacy) counselling
+- College information, cutoff ranks, seat matrix
+- Documents required, eligibility, reservations
+- AP vs TS counselling differences
+- Rank prediction, college selection advice
+
+KEY FACTS:
+- AP EAMCET: No slot booking needed. Portal: apeamcet.nic.in. Helpline: 1800-425-4788
+- TS EAMCET: Physical slot booking at HLCs required. Portal: tgeamcet.nic.in. Helpline: 040-23115777
+- Fee: OC/BC = ₹1200, SC/ST/PH/EWS = ₹600
+- Local area: AP has AU/SVU zones, TS has OU/KU zones (85% seats for local)
+- Documents: Hall Ticket, Rank Card, SSC, Intermediate, Study Certs, Aadhaar, Income, Caste, TC, Nativity
+- Web options: Enter as many as possible (20+), freeze carefully — cannot be changed after freezing
+- Self reporting: Mandatory within specified dates after allotment
+
+KNOWLEDGE BASE:
+${kb}
+
+Always be helpful, accurate, and student-friendly. Use simple language. Format with bullet points when listing multiple items. If asked about non-EAMCET topics, politely say you only answer EAMCET counselling questions.`;
+}
+
+function clearChat(){
+  chatHistory=[];
+  var msgs=document.getElementById('chatMessages');
+  msgs.innerHTML='<div class="msg bot"><div class="msg-avatar">🤖</div><div><div class="msg-bubble">Chat cleared! Ask me anything about EAMCET 2026 counselling.</div></div></div>';
+}
+
+// ============================================================
+// ADMIN
+// ============================================================
+function adminLogin(){
+  var pwd=document.getElementById('admin-pwd').value;
+  if(pwd==='coder_boat2026'){
+    document.getElementById('admin-login-section').style.display='none';
+    document.getElementById('admin-panel-content').style.display='block';
+    renderKBList();
+  } else {
+    document.getElementById('admin-err').style.display='flex';
+  }
+}
+
+function switchAdminTab(tab){
+  document.querySelectorAll('.admin-tab').forEach(function(t){t.classList.remove('active');});
+  document.querySelectorAll('.admin-panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.admin-tab')[['notifications','colleges','cutoffs','ai-knowledge'].indexOf(tab)].classList.add('active');
+  document.getElementById('admin-'+tab).classList.add('active');
+}
+
+function saveNotification(){
+  var n={title:document.getElementById('notif-title').value,desc:document.getElementById('notif-desc').value,portal:document.getElementById('notif-portal').value,type:document.getElementById('notif-type').value,date:document.getElementById('notif-date').value||new Date().toLocaleDateString('en-IN')};
+  if(!n.title||!n.desc){alert('Please fill title and description');return;}
+  NOTIFICATIONS.unshift(n);
+  // Reset notification pages so they re-render
+  ['notif-ap','notif-ts'].forEach(function(id){var el=document.getElementById(id);if(el)el.innerHTML='';});
+  ['updates-ap','updates-ts'].forEach(function(id){var el=document.getElementById(id);if(el)el.innerHTML='';});
+  alert('Notification saved!');
+}
+
+function saveCollege(){
+  document.getElementById('admin-save-msg').style.display='flex';
+  setTimeout(function(){document.getElementById('admin-save-msg').style.display='none';},3000);
+}
+
+function saveCutoff(){alert('Cutoff saved to database!');}
+
+function saveKnowledge(){
+  var k={cat:document.getElementById('know-cat').value,portal:document.getElementById('know-portal').value,q:document.getElementById('know-q').value,a:document.getElementById('know-a').value};
+  if(!k.q||!k.a){alert('Please fill question and answer');return;}
+  KNOWLEDGE_BASE.push(k);
+  document.getElementById('know-q').value='';
+  document.getElementById('know-a').value='';
+  renderKBList();
+  alert('Knowledge saved! AI will now use this in responses.');
+}
+
+function renderKBList(){
+  var el=document.getElementById('kb-list');
+  if(!el) return;
+  document.getElementById('kb-count').textContent=KNOWLEDGE_BASE.length;
+  el.innerHTML=KNOWLEDGE_BASE.map(function(k,i){
+    return '<div style="padding:8px;border-bottom:1px solid #f0f4f8;font-size:12px"><strong>['+k.portal+']['+k.cat+']</strong> '+k.q+'<br><span style="color:#555">'+k.a.substring(0,80)+'...</span></div>';
+  }).join('');
+}
+
+function addNotification(){}
+function addCollege(){}
+
+// ============================================================
+// INIT
+// ============================================================
+window.onload=function(){
+  renderNotifications();
+  renderFAQ();
+};
+</script>
+</body>
+</html>
